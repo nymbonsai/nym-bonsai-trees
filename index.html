@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>NYM Bonsai Trees</title>
+  <meta name="description" content="Korte Nederlandstalige informatiesite over bonsai: geschiedenis, voordelen en tips voor beginners.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=Shippori+Mincho+B1:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:#e8ede6; --surface:#f4f7f2; --hero:#dce5da; --fg:#1b2620;
+      --muted:#55645a; --accent:#3e6b4b; --on-accent:#f4f7f2;
+      --line:#c3cec2; --clay:#9a6247; --clay-dark:#7c4b35;
+      --leaf:#4c7a52; --leaf-hi:#6b9a6e; --trunk:#5a4636;
+      --torii:#b2432f; --shadow:#1b262022;
+      --display:"Shippori Mincho B1",Georgia,serif;
+      --body:"Hanken Grotesk",system-ui,sans-serif;
+      color-scheme:light;
+    }
+    @media (prefers-color-scheme:dark) {
+      :root:not([data-theme="light"]) {
+        --bg:#101915; --surface:#17231d; --hero:#15221b; --fg:#e3ebe1;
+        --muted:#a2b2a6; --accent:#9cc79a; --on-accent:#101915;
+        --line:#2b3b32; --clay:#b77a5a; --clay-dark:#94603f;
+        --leaf:#5e9163; --leaf-hi:#86b98a; --trunk:#8a6d56;
+        --torii:#d4694f; --shadow:#00000055; color-scheme:dark;
+      }
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.65}
+    a{color:inherit}
+    :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+    .wrap{max-width:1056px;margin:auto;padding-inline:max(16px,env(safe-area-inset-left,0px))}
+    h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0;text-wrap:balance}
+    h1{font-size:clamp(42px,8vw,74px);margin-bottom:20px}
+    h2{font-size:clamp(30px,4.5vw,42px)}
+    h3{font-size:20px}
+    p{margin:0;max-width:62ch}
+    .eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+    .hero{background:var(--hero);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px)+20px);padding-bottom:56px;border-bottom:1px solid var(--line)}
+    .topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding-bottom:40px}
+    .brand{font-family:var(--display);font-weight:700;font-size:20px;text-decoration:none}
+    nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;list-style:none;margin:0;padding:0;font-size:15px}
+    nav a{color:var(--muted);text-decoration:none;padding-block:4px}
+    nav a:hover{text-decoration:underline;text-underline-offset:4px}
+    .hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center}
+    .lead{font-size:20px;color:var(--muted);margin-bottom:28px}
+    .actions{display:flex;flex-wrap:wrap;gap:12px}
+    .btn{display:inline-block;padding:12px 22px;border-radius:6px;font-weight:700;text-decoration:none;border:2px solid var(--accent)}
+    .btn.primary{background:var(--accent);color:var(--on-accent)}
+    .btn.ghost{color:var(--fg)}
+    .btn:hover{filter:brightness(1.08)}
+    .tree-card{text-align:center;margin:0}
+    .tree-card svg{width:100%;max-width:352px;height:auto;display:block;margin-inline:auto}
+    .tree-card figcaption{margin-top:12px;font-size:14px;color:var(--muted)}
+    .kanji{font-family:var(--display);font-size:26px;color:var(--fg);letter-spacing:.15em;display:block}
+    section.band{padding-block:64px}
+    section.alt{background:var(--surface);border-block:1px solid var(--line)}
+    .section-head{display:grid;gap:16px;margin-bottom:32px}
+    .scene{margin:0 0 40px}
+    .scene svg{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line)}
+    .scene figcaption{margin-top:10px;font-size:14px;color:var(--muted)}
+    .timeline{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+    .timeline li{display:grid;grid-template-columns:160px 1fr;gap:6px 32px;padding-block:21px;border-bottom:1px solid var(--line)}
+    .when{font-family:var(--display);font-weight:700;font-size:19px;color:var(--accent);line-height:1.25}
+    .when small{display:block;font-family:var(--body);font-size:14px;color:var(--muted);margin-top:2px}
+    .timeline h3{margin-bottom:4px}
+    .timeline p{color:var(--muted)}
+    .grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+    .tile{padding:24px;border:1px solid var(--line);border-radius:10px;background:var(--bg);min-width:0}
+    .tile h3{margin-bottom:6px}
+    .tile p{color:var(--muted)}
+    .benefits .tile{border-top:4px solid var(--leaf)}
+    .note{margin-top:20px;font-size:14px;color:var(--muted)}
+    .plain .tile{background:var(--surface)}
+    .pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700;border:1px solid var(--accent);color:var(--accent);margin-bottom:10px}
+    .care{margin-top:24px;padding:22px 26px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+    .care h3{font-size18px;margin-bottom:6px}
+    .care p{color:var(--muted)}
+    footer{padding-block:40px;border-top:1px solid var(--line);color:var(--muted);font-size15px}
+    footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px}
+    @media(max-width:760px){
+      .hero-grid{grid-template-columns:1fr}
+      .tree-card{order:-1}
+      .tree-card svg{max-width:240px}
+      .timeline li{grid-template-columns:1fr}
+      section.band{padding-block:48px}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="topbar">
+        <a class="brand" href="#top">NYM Bonsai Trees</a>
+        <nav aria-label="Hoofdmenu">
+          <ul>
+            <li><a href="#geschiedenis">Geschiedenis</a></li>
+            <li><a href="#voordelen">Voordelen</a></li>
+            <li><a href="#beginnen">Beginnen</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="hero-grid" id="top">
+        <div>
+          <p class="eyebrow">Alles over bonsai</p>
+          <h1>De kunst van de kleine boom</h1>
+          <p class="lead">Lees waar bonsai vandaan komt, waarom zoveel mensen er rust in vinden en hoe je zelf je eerste boompje kweekt.</p>
+          <div class="actions">
+            <a class="btn primary" href="#geschiedenis">Lees de geschiedenis</a>
+            <a class="btn ghost" href="#beginnen">Begin met bonsai</a>
+          </div>
+        </div>
+        <figure class="tree-card">
+          <svg viewBox="0 0 320 340" role="img" aria-label="Illustratie van een bonsaiboom in een ondiepe schaal">
+            <ellipse cx="160" cy="324" rx="96" ry="8" fill="var(--shadow)"/>
+            <path d="M160 288 C150 252 192 236 170 204 C152 176 114 172 118 142" fill="none" stroke="var(--trunk)" stroke-width="15" stroke-linecap="round"/>
+            <path d="M172 208 C202 200 228 192 248 172M126 164 C102 156 82 152 66 136M120 142 C122 114 138 104 152 92" fill="none" stroke="var(--trunk)" stroke-width="8" stroke-linecap="round"/>
+            <ellipse cx="68" cy="126" rx="48" ry="22" fill="var(--leaf)"/><ellipse cx="66" cy="118" rx="34" ry="12" fill="var(--leaf-hi)" opacity=".55"/>
+            <ellipse cx="250" cy="160" rx="54" ry="23" fill="var(--leaf)"/><ellipse cx="248" cy="152" rx="38" ry="12" fill="var(--leaf-hi)" opacity=".55"/>
+            <ellipse cx="150" cy="78" rx="66" ry="30" fill="var(--leaf)"/><ellipse cx="146" cy="68" rx="46" ry="14" fill="var(--leaf-hi)" opacity=".55"/>
+            <ellipse cx="128" cy="134" rx="40" ry="16" fill="var(--leaf)"/>
+            <path d="M84 296h152l-12 22q-2 6-10 6h-108q-8 0-10-6z" fill="var(--clay)"/>
+            <rect x="76" y="286" width="168" height="12" rx="3" fill="var(--clay-dark)"/>
+          </svg>
+          <figcaption><span class="kanji" lang="ja">盆栽</span>Bon betekent schaal, sai betekent planten.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="band" id="geschiedenis">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="eyebrow">Geschiedenis</p><h2>Meer dan duizend jaar oud</h2></div>
+          <p>Bonsai komt oorspronkelijk uit China. Japan maakte er later zijn eigen kunstvorm van.</p>
+        </div>
+        <figure class="scene">
+          <svg viewBox="0 0 640 240" role="img" aria-label="Illustratie van een torii-poort en een bonsai bij een Japans heiligdom">
+            <rect width="640" height="240" fill="var(--hero)"/>
+            <path d="M0 170Q110 104 230 156T470 148T640 132V240H0Z" fill="var(--line)"/>
+            <rect y="204" width="640" height="36" fill="var(--leaf)" opacity=".35"/>
+            <rect x="152" y="74" width="12" height="136" fill="var(--torii)"/><rect x="236" y="74" width="12" height="136" fill="var(--torii)"/>
+            <path d="M126 66Q200 52 274 66L270 82H130Z" fill="var(--torii)"/><rect x="156" y="100" width="88" height="8" fill="var(--torii)"/>
+            <rect x="420" y="190" width="104" height="14" rx="2" fill="var(--muted)"/><rect x="434" y="204" width="10" height="26" fill="var(--muted)"/><rect x="500" y="204" width="10" height="26" fill="var(--muted)"/>
+            <path d="M472 180C466 160 486 152 474 134C466 124 456 122 458 110" fill="none" stroke="var(--trunk)" stroke-width="7" stroke-linecap="round"/>
+            <ellipse cx="458" cy="100" rx="42" ry="19" fill="var(--leaf)"/><ellipse cx="456" cy="94" rx="28" ry="9" fill="var(--leaf-hi)" opacity=".55"/>
+            <ellipse cx="504" cy="140" rx="28" ry="13" fill="var(--leaf)"/><ellipse cx="426" cy="138" rx="26" ry="12" fill="var(--leaf)"/><rect x="452" y="178" width="46" height="12" rx="2" fill="var(--clay)"/>
+          </svg>
+          <figcaption>Een bonsai bij een torii, de poort van een Japans heiligdom.</figcaption>
+        </figure>
+        <ol class="timeline">
+          <li><div class="when">Rond 700<small>China</small></div><div><h3>De eerste bomen in schalen</h3><p>Een Chinese wandschildering uit 706 toont dienaren met kleine boompjes in schalen. In China heet de kunst penjing.</p></div></li>
+          <li><div class="when">Vanaf 1100<small>Japan</small></div><div><h3>Zenmonniken nemen het over</h3><p>De stille aandacht voor één boom past bij zen. Er ontstaat een eigen, soberder stijl.</p></div></li>
+          <li><div class="when">1603 tot 1868<small>Edo-tijd</small></div><div><h3>Een hobby voor velen</h3><p>Eerst voor edelen en samoerai, later ook voor gewone mensen.</p></div></li>
+          <li><div class="when">Rond 1900<small>Europa</small></div><div><h3>Kennismaking</h3><p>Op wereldtentoonstellingen zien Europeanen voor het eerst bonsai.</p></div></li>
+          <li><div class="when">Nu<small>Wereldwijd</small></div><div><h3>Honderden jaren oud</h3><p>Sommige bomen worden al eeuwen verzorgd en van generatie op generatie doorgegeven.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="band alt" id="voordelen">
+      <div class="wrap">
+        <div class="section-head"><div><p class="eyebrow">Voordelen</p><h2>Rust in een kleine schaal</h2></div></div>
+        <div class="grid benefits">
+          <article class="tile"><h3>Rust in je hoofd</h3><p>Even naar je boom kijken haalt je uit de drukte van de dag.</p></article>
+          <article class="tile"><h3>Meditatie met je handen</h3><p>Snoeien vraagt je volle aandacht. Je denkt niet aan je agenda.</p></article>
+          <article class="tile"><h3>Geduld leren</h3><p>Een bonsai groeit over jaren. Je leert vertragen.</p></article>
+          <article class="tile"><h3>Dichter bij de seizoenen</h3><p>Je beleeft lente, herfstkleur en winter van dichtbij, ook op een balkon.</p></article>
+        </div>
+        <p class="note">Dit zijn ervaringen van mensen die bonsai kweken, geen medisch advies.</p>
+      </div>
+    </section>
+
+    <section class="band plain" id="beginnen">
+      <div class="wrap">
+        <div class="section-head"><div><p class="eyebrow">Beginnen</p><h2>Drie bomen voor je eerste keer</h2></div></div>
+        <div class="grid">
+          <article class="tile"><span class="pill">Buiten</span><h3>Chinese iep</h3><p>Sterk, groeit snel en vergeeft fouten. Een klassieke beginnersboom.</p></article>
+          <article class="tile"><span class="pill">Binnen</span><h3>Ficus</h3><p>Verdraagt kamertemperatuur en een keer te weinig water.</p></article>
+          <article class="tile"><span class="pill">Binnen</span><h3>Geldboom</h3><p>Een succulent die tegen droogte kan. Ideaal als je weleens iets vergeet.</p></article>
+        </div>
+        <div class="care"><h3>De basis in één regel</h3><p>Geef veel daglicht, giet als de aarde droog aanvoelt en knip nieuwe scheuten terug in het groeiseizoen.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap"><span>NYM Bonsai Trees</span><span>Informatie over de kunst van de bonsai</span></div></footer>
+</body>
+</html>
